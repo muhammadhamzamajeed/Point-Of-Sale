@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sp_bg">#0B0F1A</color>
+    <color name="sp_bg2">#121A33</color>
+    <color name="sp_surface">#151C32</color>
+    <color name="sp_surface2">#1C2540</color>
+    <color name="sp_stroke">#2A3558</color>
+    <color name="sp_cyan">#00E5FF</color>
+    <color name="sp_violet">#7C4DFF</color>
+    <color name="sp_pink">#FF4D8D</color>
+    <color name="sp_green">#00E676</color>
+    <color name="sp_amber">#FFC400</color>
+    <color name="sp_red">#FF5252</color>
+    <color name="sp_text">#FFFFFF</color>
+    <color name="sp_text2">#9AA4C2</color>
+</resources>

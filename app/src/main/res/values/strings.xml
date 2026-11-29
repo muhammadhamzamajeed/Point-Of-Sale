@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Smart POS</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="lorem_ipsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</string>
+    <string name="action_settings">Settings</string>
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+
+    <style name="Theme.SmartPOSStore" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:statusBarColor">@color/sp_bg</item>
+        <item name="android:navigationBarColor">@color/sp_bg2</item>
+        <item name="android:textColor">@color/sp_text</item>
+        <item name="android:textColorHint">@color/sp_text2</item>
+        <item name="colorAccent">@color/sp_cyan</item>
+        <item name="colorPrimary">@color/sp_surface</item>
+        <item name="colorPrimaryDark">@color/sp_bg</item>
+    </style>
+
+    <!-- Gradient (primary) button -->
+    <style name="SpButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">@color/sp_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Outline (secondary) button -->
+    <style name="SpButtonOutline" parent="SpButton">
+        <item name="android:background">@drawable/btn_outline</item>
+        <item name="android:textColor">@color/sp_cyan</item>
+    </style>
+
+    <!-- Text field -->
+    <style name="SpInput" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textColor">@color/sp_text</item>
+        <item name="android:textColorHint">@color/sp_text2</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Dark rounded dialogs -->
+    <style name="SpDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="colorAccent">@color/sp_cyan</item>
+        <item name="android:textColorPrimary">@color/sp_text</item>
+        <item name="android:textColorSecondary">@color/sp_text2</item>
+    </style>
+
+</resources>
