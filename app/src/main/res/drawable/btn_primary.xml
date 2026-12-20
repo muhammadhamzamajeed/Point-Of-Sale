@@ -2,13 +2,13 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <gradient android:angle="0" android:startColor="#00A8C4" android:endColor="#5E35B1" />
+            <gradient android:angle="0" android:startColor="#00D9F5" android:endColor="#00F5A0" />
             <corners android:radius="14dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <gradient android:angle="0" android:startColor="#00B8D4" android:endColor="#7C4DFF" />
+            <gradient android:angle="0" android:startColor="#00F5A0" android:endColor="#00D9F5" />
             <corners android:radius="14dp" />
         </shape>
     </item>
