@@ -4,11 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class HomeActivity extends AppCompatActivity {
 
-    TextView tvName, tvToday, tvAllTime, tvProducts, tvOrders, tvLow;
+    TextView tvName, tvToday, tvAllTime, tvProducts, tvOrders, tvLow, tvAiSnippet;
     DatabaseHelper db;
     SessionManager session;
 
@@ -26,8 +27,18 @@ public class HomeActivity extends AppCompatActivity {
         tvProducts = findViewById(R.id.tvProducts);
         tvOrders = findViewById(R.id.tvOrders);
         tvLow = findViewById(R.id.tvLow);
+        tvAiSnippet = findViewById(R.id.tvAiSnippet);
 
         tvName.setText("@" + session.getUsername());
+
+        findViewById(R.id.cardAiInsights).setOnClickListener(v -> {
+            String fullReport = AiAssistant.generateSmartBusinessInsight(db);
+            new AlertDialog.Builder(this, R.style.SpDialog)
+                    .setTitle("✨ AI Business Insights")
+                    .setMessage(fullReport)
+                    .setPositiveButton("Close", null)
+                    .show();
+        });
 
         findViewById(R.id.tileStore).setOnClickListener(v ->
                 startActivity(new Intent(this, StoreActivity.class)));
@@ -47,7 +58,7 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    // Numbers must refresh every time we come back to this screen
+    // Numbers & AI Insights refresh every time we come back to this screen
     @Override
     protected void onResume() {
         super.onResume();
@@ -56,5 +67,9 @@ public class HomeActivity extends AppCompatActivity {
         tvProducts.setText(String.valueOf(db.getProductCount()));
         tvOrders.setText(String.valueOf(db.getOrderCount()));
         tvLow.setText(String.valueOf(db.getLowStockCount()));
+
+        String insight = AiAssistant.generateSmartBusinessInsight(db);
+        String snippet = insight.replace("🤖 AI Business Assistant Insights:\n\n", "").replace("\n\n", " • ");
+        tvAiSnippet.setText(snippet);
     }
 }
