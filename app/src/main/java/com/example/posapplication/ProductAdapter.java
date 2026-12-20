@@ -1,10 +1,12 @@
 package com.example.posapplication;
 
 import android.content.Context;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -42,7 +44,29 @@ public class ProductAdapter extends BaseAdapter {
         }
         Product p = list.get(position);
 
-        ((TextView) convertView.findViewById(R.id.tvEmoji)).setText(p.emoji);
+        ImageView ivProductImage = convertView.findViewById(R.id.ivProductImage);
+        TextView tvEmoji = convertView.findViewById(R.id.tvEmoji);
+
+        if (p.imageUri != null && !p.imageUri.isEmpty() && ivProductImage != null) {
+            try {
+                ivProductImage.setImageURI(Uri.parse(p.imageUri));
+                ivProductImage.setVisibility(View.VISIBLE);
+                if (tvEmoji != null) tvEmoji.setVisibility(View.GONE);
+            } catch (Exception e) {
+                if (ivProductImage != null) ivProductImage.setVisibility(View.GONE);
+                if (tvEmoji != null) {
+                    tvEmoji.setVisibility(View.VISIBLE);
+                    tvEmoji.setText(p.emoji);
+                }
+            }
+        } else {
+            if (ivProductImage != null) ivProductImage.setVisibility(View.GONE);
+            if (tvEmoji != null) {
+                tvEmoji.setVisibility(View.VISIBLE);
+                tvEmoji.setText(p.emoji);
+            }
+        }
+
         ((TextView) convertView.findViewById(R.id.tvName)).setText(p.name);
         ((TextView) convertView.findViewById(R.id.tvCategory)).setText(p.category);
         ((TextView) convertView.findViewById(R.id.tvPrice)).setText(Utils.money(p.price));

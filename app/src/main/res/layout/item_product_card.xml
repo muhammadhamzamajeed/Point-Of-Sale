@@ -11,14 +11,28 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <TextView
-            android:id="@+id/tvEmoji"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="96dp"
-            android:background="@drawable/bg_emoji"
-            android:gravity="center"
-            android:text="📦"
-            android:textSize="46sp" />
+            android:layout_height="96dp">
+
+            <TextView
+                android:id="@+id/tvEmoji"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_emoji"
+                android:gravity="center"
+                android:text="📦"
+                android:textSize="46sp" />
+
+            <ImageView
+                android:id="@+id/ivProductImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_emoji"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                android:contentDescription="Product image" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvName"

@@ -16,7 +16,7 @@ import java.util.Locale;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "smartpos.db";
-    private static final int DB_VERSION = 5;
+    private static final int DB_VERSION = 6;
 
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -38,7 +38,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "category TEXT NOT NULL, " +
                 "emoji TEXT NOT NULL, " +
                 "price REAL NOT NULL, " +
-                "stock INTEGER NOT NULL)");
+                "stock INTEGER NOT NULL, " +
+                "image_uri TEXT DEFAULT '')");
 
         db.execSQL("CREATE TABLE orders (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -139,24 +140,34 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // ---------- PRODUCTS ----------
 
-    public boolean addProduct(String name, String category, String emoji, double price, int stock) {
+    public boolean addProduct(String name, String category, String emoji, double price, int stock, String imageUri) {
         ContentValues v = new ContentValues();
         v.put("name", name);
         v.put("category", category);
         v.put("emoji", emoji);
         v.put("price", price);
         v.put("stock", stock);
+        v.put("image_uri", imageUri != null ? imageUri : "");
         return getWritableDatabase().insert("products", null, v) != -1;
     }
 
-    public void updateProduct(int id, String name, String category, String emoji, double price, int stock) {
+    public boolean addProduct(String name, String category, String emoji, double price, int stock) {
+        return addProduct(name, category, emoji, price, stock, "");
+    }
+
+    public void updateProduct(int id, String name, String category, String emoji, double price, int stock, String imageUri) {
         ContentValues v = new ContentValues();
         v.put("name", name);
         v.put("category", category);
         v.put("emoji", emoji);
         v.put("price", price);
         v.put("stock", stock);
+        v.put("image_uri", imageUri != null ? imageUri : "");
         getWritableDatabase().update("products", v, "id = ?", new String[]{String.valueOf(id)});
+    }
+
+    public void updateProduct(int id, String name, String category, String emoji, double price, int stock) {
+        updateProduct(id, name, category, emoji, price, stock, "");
     }
 
     public void deleteProduct(int id) {
@@ -166,7 +177,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // category = "All" means no category filter
     public ArrayList<Product> searchProducts(String query, String category) {
         ArrayList<Product> list = new ArrayList<>();
-        String sql = "SELECT id, name, category, emoji, price, stock FROM products WHERE name LIKE ?";
+        String sql = "SELECT id, name, category, emoji, price, stock, image_uri FROM products WHERE name LIKE ?";
         ArrayList<String> args = new ArrayList<>();
         args.add("%" + query + "%");
         if (!category.equals("All")) {
@@ -177,8 +188,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         Cursor c = getReadableDatabase().rawQuery(sql, args.toArray(new String[0]));
         while (c.moveToNext()) {
+            String img = c.getColumnCount() > 6 ? c.getString(6) : "";
             list.add(new Product(c.getInt(0), c.getString(1), c.getString(2),
-                    c.getString(3), c.getDouble(4), c.getInt(5)));
+                    c.getString(3), c.getDouble(4), c.getInt(5), img));
         }
         c.close();
         return list;

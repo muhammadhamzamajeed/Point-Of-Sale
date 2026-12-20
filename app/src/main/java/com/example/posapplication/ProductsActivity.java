@@ -1,21 +1,27 @@
 package com.example.posapplication;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-// Inventory screen: add, edit and delete products
+// Inventory screen: add, edit and delete products with image/media support
 public class ProductsActivity extends AppCompatActivity {
 
     DatabaseHelper db;
@@ -23,6 +29,10 @@ public class ProductsActivity extends AppCompatActivity {
     TextView tvEmpty;
     ArrayList<Product> products = new ArrayList<>();
     ManageAdapter adapter;
+
+    private String selectedImageUri = "";
+    private ImageView activeDialogPreview;
+    private ActivityResultLauncher<String> imagePickerLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +46,26 @@ public class ProductsActivity extends AppCompatActivity {
         adapter = new ManageAdapter();
         listProducts.setAdapter(adapter);
         listProducts.setEmptyView(tvEmpty);
+
+        imagePickerLauncher = registerForActivityResult(
+                new ActivityResultContracts.GetContent(),
+                uri -> {
+                    if (uri != null) {
+                        try {
+                            getContentResolver().takePersistableUriPermission(
+                                    uri,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            );
+                        } catch (Exception ignored) {
+                        }
+                        selectedImageUri = uri.toString();
+                        if (activeDialogPreview != null) {
+                            activeDialogPreview.setImageURI(uri);
+                            activeDialogPreview.setVisibility(View.VISIBLE);
+                        }
+                    }
+                }
+        );
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnAdd).setOnClickListener(v -> showProductDialog(null));
@@ -77,18 +107,47 @@ public class ProductsActivity extends AppCompatActivity {
         EditText etPrice = view.findViewById(R.id.etPrice);
         EditText etStock = view.findViewById(R.id.etStock);
 
+        activeDialogPreview = view.findViewById(R.id.ivProductPreview);
+        Button btnSelectImage = view.findViewById(R.id.btnSelectImage);
+        Button btnAiSuggest = view.findViewById(R.id.btnAiSuggest);
+
         if (existing != null) {
             etName.setText(existing.name);
             etCategory.setText(existing.category);
             etEmoji.setText(existing.emoji);
             etPrice.setText(String.valueOf(existing.price));
             etStock.setText(String.valueOf(existing.stock));
+            selectedImageUri = existing.imageUri != null ? existing.imageUri : "";
+            if (!selectedImageUri.isEmpty()) {
+                try {
+                    activeDialogPreview.setImageURI(Uri.parse(selectedImageUri));
+                } catch (Exception ignored) {
+                }
+            }
+        } else {
+            selectedImageUri = "";
         }
+
+        btnSelectImage.setOnClickListener(v -> imagePickerLauncher.launch("image/*"));
+        btnAiSuggest.setOnClickListener(v -> {
+            String pName = etName.getText().toString().trim();
+            if (pName.isEmpty()) {
+                Toast.makeText(this, "Enter a product name first", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            AiAssistant.Suggestion sug = AiAssistant.suggestProductDetails(pName);
+            etCategory.setText(sug.category);
+            etEmoji.setText(sug.emoji);
+            if (etPrice.getText().toString().trim().isEmpty()) {
+                etPrice.setText(String.valueOf((int) sug.estimatedPrice));
+            }
+            Toast.makeText(this, "AI Auto-Filled details!", Toast.LENGTH_SHORT).show();
+        });
 
         AlertDialog dialog = new AlertDialog.Builder(this, R.style.SpDialog)
                 .setTitle(existing == null ? "Add product" : "Edit product")
                 .setView(view)
-                .setPositiveButton("Save", null)   // set below so the dialog stays open on errors
+                .setPositiveButton("Save", null)
                 .setNegativeButton("Cancel", null)
                 .create();
         dialog.show();
@@ -112,9 +171,9 @@ public class ProductsActivity extends AppCompatActivity {
                 int stock = Integer.parseInt(stockText);
 
                 if (existing == null) {
-                    db.addProduct(name, category, emoji, price, stock);
+                    db.addProduct(name, category, emoji, price, stock, selectedImageUri);
                 } else {
-                    db.updateProduct(existing.id, name, category, emoji, price, stock);
+                    db.updateProduct(existing.id, name, category, emoji, price, stock, selectedImageUri);
                 }
                 dialog.dismiss();
                 loadProducts();
@@ -139,18 +198,42 @@ public class ProductsActivity extends AppCompatActivity {
             }
             Product p = getItem(position);
 
-            ((TextView) convertView.findViewById(R.id.tvEmoji)).setText(p.emoji);
-            ((TextView) convertView.findViewById(R.id.tvName)).setText(p.name);
-            ((TextView) convertView.findViewById(R.id.tvInfo)).setText(p.category + "  •  " + Utils.money(p.price));
+            ImageView ivProductImage = convertView.findViewById(R.id.ivProductImage);
+            TextView tvEmoji = convertView.findViewById(R.id.tvEmoji);
 
-            TextView tvStock = convertView.findViewById(R.id.tvStock);
-            tvStock.setText(p.stock + " pcs");
-            if (p.stock == 0) {
-                tvStock.setTextColor(0xFFFF5252);
-            } else if (p.stock <= 5) {
-                tvStock.setTextColor(0xFFFFC400);
+            if (p != null && p.imageUri != null && !p.imageUri.isEmpty() && ivProductImage != null) {
+                try {
+                    ivProductImage.setImageURI(Uri.parse(p.imageUri));
+                    ivProductImage.setVisibility(View.VISIBLE);
+                    if (tvEmoji != null) tvEmoji.setVisibility(View.GONE);
+                } catch (Exception e) {
+                    if (ivProductImage != null) ivProductImage.setVisibility(View.GONE);
+                    if (tvEmoji != null) {
+                        tvEmoji.setVisibility(View.VISIBLE);
+                        tvEmoji.setText(p.emoji);
+                    }
+                }
             } else {
-                tvStock.setTextColor(0xFF00E676);
+                if (ivProductImage != null) ivProductImage.setVisibility(View.GONE);
+                if (tvEmoji != null && p != null) {
+                    tvEmoji.setVisibility(View.VISIBLE);
+                    tvEmoji.setText(p.emoji);
+                }
+            }
+
+            if (p != null) {
+                ((TextView) convertView.findViewById(R.id.tvName)).setText(p.name);
+                ((TextView) convertView.findViewById(R.id.tvInfo)).setText(p.category + "  •  " + Utils.money(p.price));
+
+                TextView tvStock = convertView.findViewById(R.id.tvStock);
+                tvStock.setText(p.stock + " pcs");
+                if (p.stock == 0) {
+                    tvStock.setTextColor(0xFFFF5252);
+                } else if (p.stock <= 5) {
+                    tvStock.setTextColor(0xFFFFC400);
+                } else {
+                    tvStock.setTextColor(0xFF00E676);
+                }
             }
             return convertView;
         }
