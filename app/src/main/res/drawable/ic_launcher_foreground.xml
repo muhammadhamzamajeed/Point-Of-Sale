@@ -6,45 +6,37 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Outer card container -->
     <path
-        android:pathData="M34,26 h40 a10,10 0 0,1 10,10 v36 a10,10 0 0,1 -10,10 h-40 a10,10 0 0,1 -10,-10 v-36 a10,10 0 0,1 10,-10 z">
+        android:pathData="M54,20 L80,34 V64 L54,78 L28,64 V34 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="24"
-                android:startY="26"
-                android:endX="84"
-                android:endY="82"
+                android:startX="28"
+                android:startY="20"
+                android:endX="80"
+                android:endY="78"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#7C4DFF" />
-                <item android:offset="1.0" android:color="#00E5FF" />
+                <item android:offset="0.0" android:color="#00F5A0" />
+                <item android:offset="1.0" android:color="#00D9F5" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Inner POS display screen window -->
     <path
-        android:fillColor="#0B0F1A"
-        android:pathData="M38,32 h32 a4,4 0 0,1 4,4 v20 a4,4 0 0,1 -4,4 h-32 a4,4 0 0,1 -4,-4 v-20 a4,4 0 0,1 4,-4 z" />
+        android:fillColor="#090D16"
+        android:pathData="M54,26 L74,37 V59 L54,70 L34,59 V37 Z" />
 
-    <!-- Lightning Bolt symbol in screen -->
     <path
-        android:pathData="M56,36 L46,49 H53 L50,58 L62,45 H55 Z">
+        android:pathData="M54,34 L58,45 L69,49 L58,53 L54,64 L50,53 L39,49 L50,45 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="46"
-                android:startY="36"
-                android:endX="62"
-                android:endY="58"
+                android:startX="39"
+                android:startY="34"
+                android:endX="69"
+                android:endY="64"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#00E5FF" />
-                <item android:offset="1.0" android:color="#00E676" />
+                <item android:offset="0.0" android:color="#00F5A0" />
+                <item android:offset="1.0" android:color="#FFD700" />
             </gradient>
         </aapt:attr>
     </path>
-
-    <!-- Keypad / Card slot lines -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M38,66 h10 v4 h-10 z M52,66 h10 v4 h-10 z M66,66 h4 v4 h-4 z M38,72 h32 v2 h-32 z" />
 </vector>

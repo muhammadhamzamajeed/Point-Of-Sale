@@ -14,23 +14,22 @@
                 android:endX="108"
                 android:endY="108"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#1C2540" />
-                <item android:offset="1.0" android:color="#0B0F1A" />
+                <item android:offset="0.0" android:color="#0D111D" />
+                <item android:offset="1.0" android:color="#05070C" />
             </gradient>
         </aapt:attr>
     </path>
-    <!-- Subtle background accent circle -->
     <path
-        android:pathData="M54,18 A36,36 0 1,0 54,90 A36,36 0 1,0 54,18">
+        android:pathData="M54,14 A40,40 0 1,0 54,94 A40,40 0 1,0 54,14">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="18"
-                android:startY="18"
-                android:endX="90"
-                android:endY="90"
+                android:startX="14"
+                android:startY="14"
+                android:endX="94"
+                android:endY="94"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#1A7C4DFF" />
-                <item android:offset="1.0" android:color="#1A00E5FF" />
+                <item android:offset="0.0" android:color="#2000F5A0" />
+                <item android:offset="1.0" android:color="#2000D9F5" />
             </gradient>
         </aapt:attr>
     </path>
