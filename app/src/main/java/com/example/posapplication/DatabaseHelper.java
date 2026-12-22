@@ -16,7 +16,7 @@ import java.util.Locale;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "smartpos.db";
-    private static final int DB_VERSION = 6;
+    private static final int DB_VERSION = 7;
 
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -54,6 +54,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "emoji TEXT NOT NULL, " +
                 "qty INTEGER NOT NULL, " +
                 "price REAL NOT NULL)");
+
+        db.execSQL("CREATE TABLE audit_logs (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "username TEXT NOT NULL, " +
+                "action_name TEXT NOT NULL, " +
+                "details TEXT NOT NULL, " +
+                "timestamp TEXT NOT NULL)");
 
         // Demo account so you can log in right away
         ContentValues user = new ContentValues();
@@ -256,6 +263,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "SELECT id, date, total, item_count FROM orders ORDER BY id DESC", null);
         while (c.moveToNext()) {
             list.add(new Order(c.getInt(0), c.getString(1), c.getDouble(2), c.getInt(3)));
+        }
+        c.close();
+        return list;
+    }
+
+    // ---------- AUDIT LOGS ----------
+
+    public void addAuditLog(String username, String action, String details, String timestamp) {
+        ContentValues v = new ContentValues();
+        v.put("username", username);
+        v.put("action_name", action);
+        v.put("details", details);
+        v.put("timestamp", timestamp);
+        getWritableDatabase().insert("audit_logs", null, v);
+    }
+
+    public ArrayList<String> getAuditLogs() {
+        ArrayList<String> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery("SELECT username, action_name, details, timestamp FROM audit_logs ORDER BY id DESC LIMIT 50", null);
+        while (c.moveToNext()) {
+            list.add("[" + c.getString(3) + "] " + c.getString(0) + ": " + c.getString(1) + " - " + c.getString(2));
         }
         c.close();
         return list;
