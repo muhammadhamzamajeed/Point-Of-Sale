@@ -47,6 +47,23 @@
             android:name=".OrdersActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".BusinessSectorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AppearanceSettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MojiChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".SuperAdminActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

@@ -49,6 +49,15 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.tileOrders).setOnClickListener(v ->
                 startActivity(new Intent(this, OrdersActivity.class)));
 
+        findViewById(R.id.tileMojiChat).setOnClickListener(v ->
+                startActivity(new Intent(this, MojiChatActivity.class)));
+        findViewById(R.id.tileBusinessSector).setOnClickListener(v ->
+                startActivity(new Intent(this, BusinessSectorActivity.class)));
+        findViewById(R.id.tileAppearance).setOnClickListener(v ->
+                startActivity(new Intent(this, AppearanceSettingsActivity.class)));
+        findViewById(R.id.tileSuperAdmin).setOnClickListener(v ->
+                startActivity(new Intent(this, SuperAdminActivity.class)));
+
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             session.logout();
             CartManager.clear();
